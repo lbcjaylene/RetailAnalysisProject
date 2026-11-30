@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dataset
+data/*.csv
+
+# Database credentials
+.env
+login.py
+
+# Mac system files
+.DS_Store
