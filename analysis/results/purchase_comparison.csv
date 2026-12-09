@@ -1,0 +1,3 @@
+purchase_type,total_orders,average_order_value,median_order_value,total_revenue
+First Purchase,5878,416.41,298.20,2447670.98
+Repeat Purchase,31091,491.97,306.18,15295758.20

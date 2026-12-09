@@ -231,3 +231,7 @@ login.py
 
 # Mac system files
 .DS_Store
+
+.venv/
+__pycache__/
+.ipynb_checkpoints/

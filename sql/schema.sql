@@ -12,8 +12,10 @@ BEGIN
         FROM retail_clean
         GROUP BY invoice
         HAVING COUNT(DISTINCT (
-            customer_id, invoice_date, country
-        )) > 1  
+            customer_id, country
+        )) > 1
+        OR MAX(invoice_date) - MIN(invoice_date)
+            > INTERVAL '2 minutes' 
     ) THEN
         RAISE EXCEPTION
             'Conflicting invoice information found';
@@ -73,19 +75,23 @@ FROM (
 ) AS product_descriptions
 ORDER BY stock_code, frequency DESC, description;
 
--- populate invoices
+-- populate invoices using the earliest timestamp
 INSERT INTO invoices (
     invoice_id,
     customer_id,
     invoice_date,
     country
 )
-SELECT DISTINCT
+SELECT
     invoice,
     customer_id,
-    invoice_date,
+    MIN(invoice_date),
     country
-FROM retail_clean;
+FROM retail_clean
+GROUP BY
+    invoice,
+    customer_id,
+    country;
 
 -- populate invoice items
 INSERT INTO invoice_items (
@@ -145,4 +151,3 @@ JOIN invoice_items ii
 JOIN products p
     ON ii.stock_code = p.stock_code;
 
-    

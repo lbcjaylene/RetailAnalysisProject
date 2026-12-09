@@ -1,0 +1,4 @@
+retention_days,eligible_customers,returning_customers,retention_percentage
+30,5717,1328,23.23
+60,5518,2108,38.20
+90,5281,2486,47.07

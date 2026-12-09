@@ -1,6 +1,6 @@
 -- cleaning the retail transaction data
 
-SET search_path TO group_schema;
+SET search_path TO group14;
 
 -- count missing customer IDs
 SELECT COUNT(*) AS missing_customers
