@@ -2,6 +2,7 @@
 
 ## Authors
 - Jaylene Khourn
+- Matthew Xiong
 
 ## Course
 CSCI 403 - Database Management
@@ -24,6 +25,7 @@ https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci
 2. What percentage of customers return within
    30, 60, or 90 days?
 3. Which products are frequently purchased together?
+4. How does monthly purchase revenue change over time?
 
 ## Project Outputs
 1. Data loading and cleaning
@@ -39,8 +41,18 @@ https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci
 - GitHub
 
 ## Setup
-Download the dataset from Kaggle and place the CSV
-inside the data folder.
 
-Run the SQL scripts in numerical order after
-configuring the assigned PostgreSQL schema.
+Connect to PostgreSQL and configure the assigned database schema (`group14`). Ensure that `online_retail_II.csv` is located inside the `data` folder.
+
+Run the following SQL scripts in order from the project root:
+1. `sql/create_tables.sql`
+2. `sql/load_data.sql`
+3. `sql/clean_data.sql`
+4. `sql/schema.sql`
+5. `sql/analysis_queries.sql`
+6. `sql/export_results.sql`
+7. `sql/statistical_data.sql`
+
+Install the required Python libraries:
+`pip install pandas matplotlib scipy jupyter jinja2`
+Open `analysis/retail_analysis.ipynb` and run all cells to reproduce the statistical analyses and visualizations.
